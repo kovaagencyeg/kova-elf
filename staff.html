@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Elf Academy · Staff</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&display=swap">
+<style>
+/* VOICE calm control desk; IDEA a booth clipboard; PICTURE the live player list with stage chips
+   COLOUR cream, pine, level colours for chips; TYPE Fredoka; LAYOUT stats row, new-player form, list */
+:root{color-scheme:light;--pine:#1F5A3D;--red:#C8372D;--gold:#E2A93B;--cream:#FFF8EC;--ink:#1E2A22;--muted:#5A5148;--line:#E6DCC8}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.5 Fredoka,system-ui,sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:18px 16px 60px;display:flex;flex-direction:column;gap:14px}
+h1,h2,p{margin:0}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.top h1{font-size:26px;color:var(--pine)}
+.card{background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:16px}
+button,.btn{font:inherit;font-size:15px;font-weight:500;min-height:44px;padding:8px 16px;border-radius:12px;border:1.5px solid var(--pine);background:#fff;color:var(--pine);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;white-space:nowrap}
+.primary{background:var(--pine);color:#fff}.danger{border-color:var(--red);color:var(--red)}.wa{background:#1FA855;border-color:#1FA855;color:#fff}
+button:disabled{opacity:.5}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+label{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--muted)}
+input,select{font:inherit;font-size:16px;min-height:46px;padding:8px 12px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.stat{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:10px 14px}.stat b{display:block;font-size:28px;color:var(--pine);line-height:1.1}.stat span{font-size:13px;color:var(--muted)}
+.err{color:var(--red);font-size:14px;min-height:20px}
+.done{background:#E4F2E9;border:1.5px solid #9CCBAE;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.bigpin{font-size:40px;font-weight:600;letter-spacing:8px;color:var(--pine)}
+.filters{display:flex;gap:6px;flex-wrap:wrap}
+.filters button{min-height:38px;border-color:var(--line);color:var(--muted)}.filters button.on{border-color:var(--pine);color:var(--pine);background:#E4F2E9}
+.plist{display:flex;flex-direction:column;gap:10px}
+.pl{background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.pl .row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.chip{font-size:12.5px;font-weight:600;border-radius:999px;padding:3px 10px;white-space:nowrap}
+.lv-G{background:#E4F2E9;color:#1F5A3D}.lv-R{background:#FBE7E4;color:#9E2A22}.lv-M{background:#FAEFD6;color:#7A5410}
+.sg{background:#F1EADB;color:var(--ink)}.sg.Graduated{background:#FBE3B0;color:#6B4A0E}.sg.Prize{background:#E4F2E9;color:#1F5A3D}.sg.Cancelled{background:#eee;color:#777}
+.dots{display:flex;gap:6px;flex-wrap:wrap}
+.d{font-size:12px;border:1.5px dashed #C9BEA9;border-radius:999px;padding:2px 9px;color:var(--muted)}.d.ok{border-style:solid;border-color:var(--pine);background:var(--pine);color:#fff}.d.warn{border-color:var(--red);color:var(--red)}
+.acts{display:flex;gap:6px;flex-wrap:wrap}.acts button,.acts a{min-height:38px;font-size:13.5px;padding:6px 12px}
+.muted{color:var(--muted);font-size:13.5px}
+#preview{display:none;background:#FBE3B0;color:#5A3A05;font-size:13px;text-align:center;padding:8px}
+@media(max-width:600px){.top h1{font-size:22px}.bigpin{font-size:32px}}
+</style>
+<script src="/config.js"></script>
+
+<script src="/shared.js"></script>
+</head>
+<body>
+<div id="preview">Preview mode: data stays on this device. Staff password: demo</div>
+<div class="wrap">
+
+<section id="login" class="card" style="max-width:420px;margin:40px auto;display:flex;flex-direction:column;gap:12px">
+<h1 style="font-size:24px;color:var(--pine)">Elf Academy staff</h1>
+<label for="pw">Staff password<input id="pw" type="password" autocomplete="current-password"></label>
+<p class="err" id="lerr" role="alert"></p>
+<button class="primary" id="loginBtn">Sign in</button>
+</section>
+
+<section id="app" style="display:none;flex-direction:column;gap:14px">
+<div class="top"><h1>Elf Academy · Staff</h1><div style="display:flex;gap:8px"><button id="newBtn" class="primary">+ New player</button><button id="outBtn">Sign out</button></div></div>
+<div class="stats" id="stats"></div>
+
+<div class="card" id="form" style="display:none;flex-direction:column;gap:12px">
+<h2 style="font-size:20px;color:var(--pine)">New player</h2>
+<div class="grid">
+<label for="fName">Child's name<input id="fName" autocomplete="off"></label>
+<label for="fAge">Age<input id="fAge" type="number" inputmode="numeric" min="2" max="99"></label>
+<label for="fLevel">Level<select id="fLevel"><option value="">Set by age</option><option value="G">Little Elf (4 to 7)</option><option value="R">Junior Elf (8 to 12)</option><option value="M">Master Elf (13+)</option></select></label>
+<label for="fParent">Parent's name<input id="fParent" autocomplete="off"></label>
+<label for="fPhone">Parent's WhatsApp<input id="fPhone" type="tel" inputmode="tel" placeholder="01xxxxxxxxx"></label>
+<label for="fPin">PIN<span style="display:flex;gap:6px"><input id="fPin" inputmode="numeric" maxlength="6" style="flex:1;letter-spacing:3px"><button id="genBtn" type="button">Generate</button></span></label>
+</div>
+<label style="flex-direction:row;align-items:center;gap:10px;color:var(--ink)"><input id="fOk" type="checkbox" style="width:24px;height:24px;min-height:0">The parent agrees to WhatsApp messages from KOVA</label>
+<p class="muted" id="lvHint"></p>
+<p class="err" id="ferr" role="alert"></p>
+<div style="display:flex;gap:8px"><button class="primary" id="createBtn">Create player</button><button id="cancelForm">Close</button></div>
+<div id="created"></div>
+</div>
+
+<div class="top"><div class="filters" id="filters"></div><input id="search" placeholder="Search name or PIN" aria-label="Search" style="flex:1;max-width:280px"></div>
+<p class="muted" id="upd"></p>
+<div class="plist" id="plist"></div>
+</section>
+</div>
+
+<script>
+{
+const U = ELFUI, $ = id => document.getElementById(id);
+const PLAYER_URL = window.ELF_PLAYER_URL || 'https://kovagency.com/elf';
+if (U.preview) $('preview').style.display = 'block';
+let pw = U.load('elf_staff_pw', ''), players = [], filter = 'All';
+const LV = { G: 'Little Elf', R: 'Junior Elf', M: 'Master Elf' };
+
+async function login(p) {
+  const r = await U.call({ action: 'staffLogin', pw: p });
+  if (!r.ok) { $('lerr').textContent = r.message; U.save('elf_staff_pw', ''); return; }
+  pw = p; U.save('elf_staff_pw', p); $('login').style.display = 'none'; $('app').style.display = 'flex'; load();
+}
+$('loginBtn').onclick = () => login($('pw').value);
+$('pw').addEventListener('keydown', e => { if (e.key === 'Enter') login($('pw').value); });
+$('outBtn').onclick = () => { U.save('elf_staff_pw', ''); location.reload(); };
+
+async function load() {
+  const r = await U.call({ action: 'staffList', pw });
+  if (!r.ok) { if (r.error === 'pw') location.reload(); $('upd').textContent = r.message; return; }
+  players = r.players; $('upd').textContent = 'Updated ' + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' }) + ' · refreshes every 15 seconds';
+  render();
+}
+function stageKey(p) { return p.stage === 'Prize collected' ? 'Prize' : p.stage.split(' ')[0]; }
+function render() {
+  const c = s => players.filter(p => s(p)).length;
+  $('stats').innerHTML = [['Players', c(p => p.status !== 'cancelled')], ['Waiting to join', c(p => p.stage === 'Waiting to join')], ['Playing', c(p => /^Mission/.test(p.stage))], ['Graduated', c(p => !!p.m4)], ['Prizes given', c(p => !!p.prize)]]
+    .map(s => '<div class="stat"><b>' + s[1] + '</b><span>' + s[0] + '</span></div>').join('');
+  const F = { All: () => true, Waiting: p => p.stage === 'Waiting to join', Playing: p => /^Mission/.test(p.stage), Graduated: p => p.stage === 'Graduated', 'Prize given': p => !!p.prize, Cancelled: p => p.status === 'cancelled' };
+  $('filters').innerHTML = Object.keys(F).map(k => '<button class="' + (k === filter ? 'on' : '') + '" data-f="' + k + '">' + k + '</button>').join('');
+  const q = $('search').value.trim().toLowerCase();
+  const list = players.filter(F[filter]).filter(p => !q || (p.name + ' ' + p.pin + ' ' + p.id).toLowerCase().includes(q)).reverse();
+  $('plist').innerHTML = list.length ? list.map(card).join('') : '<p class="muted">No players here yet.</p>';
+}
+function waLink(p) {
+  const msg = 'Hi ' + (p.parent || '') + ', ' + p.name + "'s Elf Academy passport is ready! Open it here: " + PLAYER_URL + '\nThen type the PIN the KOVA team gave you at the booth.\n\n' +
+    'أهلًا ' + (p.parent || '') + '، جواز ' + p.name + ' في أكاديمية الأقزام جاهز! افتحه من هنا: ' + PLAYER_URL + '\nواكتب الرقم السري اللي خدته من فريق KOVA.';
+  return 'https://wa.me/' + p.phone + '?text=' + encodeURIComponent(msg);
+}
+function card(p) {
+  const e = U.esc, t = (n, lab) => { const at = p['m' + n], tr = Number(p['t' + n] || 0); return '<span class="d' + (at ? ' ok' : tr >= 3 ? ' warn' : '') + '" title="' + e(at) + '">' + lab + (at ? ' ✓ ' + e(String(at).slice(-8, -3)) : tr ? ' · ' + tr + '/3 tries' : '') + '</span>'; };
+  const locked = (!p.m2 && Number(p.t2) >= 3) || (!p.m3 && Number(p.t3) >= 3);
+  return '<div class="pl"><div class="row"><div><b style="font-size:17px">' + e(p.name) + '</b> <span class="muted">· ' + e(p.age) + ' yrs · ' + e(p.id) + '</span></div>' +
+    '<div style="display:flex;gap:6px;flex-wrap:wrap"><span class="chip lv-' + e(p.level) + '">' + e(LV[p.level]) + ' ' + e(p.version) + '</span><span class="chip sg ' + stageKey(p) + '">' + e(p.stage) + '</span></div></div>' +
+    '<div class="row"><span class="muted">PIN <b style="letter-spacing:2px;color:var(--ink)">' + e(p.pin) + '</b> · ' + e(p.parent || 'Parent') + ' · +' + e(p.phone) + '</span></div>' +
+    '<div class="dots">' + t(1, 'M1 BLNK') + t(2, 'M2 elf') + t(3, 'M3 key') + t(4, 'M4 KOVA') + (p.prize ? '<span class="d ok">Prize ✓</span>' : '') + '</div>' +
+    '<div class="acts"><a class="btn wa" href="' + waLink(p) + '" target="_blank" rel="noopener">Send link</a>' +
+    (p.m4 && !p.prize ? '<button class="primary" data-op="prize" data-id="' + e(p.id) + '">Prize given</button>' : '') +
+    (locked ? '<button data-op="unlock" data-id="' + e(p.id) + '">Unlock tries</button>' : '') +
+    (p.hasDevice ? '<button data-op="newphone" data-id="' + e(p.id) + '">Move to new phone</button>' : '') +
+    (p.status === 'cancelled' ? '<button data-op="restore" data-id="' + e(p.id) + '">Restore</button>' : '<button class="danger" data-op="cancel" data-id="' + e(p.id) + '">Cancel</button>') + '</div></div>';
+}
+$('filters').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { filter = b.dataset.f; render(); } });
+$('search').addEventListener('input', render);
+$('plist').addEventListener('click', async e => {
+  const b = e.target.closest('button[data-op]'); if (!b) return;
+  const op = b.dataset.op, name = (players.find(p => p.id === b.dataset.id) || {}).name;
+  const ask = { cancel: 'Cancel ' + name + "'s passport? It stops working on their phone.", newphone: 'Move ' + name + ' to a new phone? The old phone stops working and their PIN works once more.', prize: 'Mark the prize as given to ' + name + '?' }[op];
+  if (ask && !await confirmBox(ask)) return;
+  b.disabled = true; const r = await U.call({ action: 'staffAction', pw, id: b.dataset.id, op });
+  if (!r.ok) alertBox(r.message); load();
+});
+
+/* in-page confirm, since browser dialogs may be blocked */
+function confirmBox(msg) {
+  return new Promise(res => {
+    const d = document.createElement('div');
+    d.setAttribute('role', 'dialog'); d.style.cssText = 'position:fixed;inset:0;background:rgba(20,30,24,.5);display:flex;align-items:center;justify-content:center;z-index:9;padding:16px';
+    d.innerHTML = '<div class="card" style="max-width:380px;display:flex;flex-direction:column;gap:12px"><p>' + U.esc(msg) + '</p><div style="display:flex;gap:8px;justify-content:flex-end"><button id="cNo">No</button><button class="primary" id="cYes">Yes</button></div></div>';
+    document.body.appendChild(d); d.querySelector('#cYes').onclick = () => { d.remove(); res(true); }; d.querySelector('#cNo').onclick = () => { d.remove(); res(false); };
+  });
+}
+function alertBox(msg) { confirmBox(msg); }
+
+/* new player */
+async function genPin() { $('genBtn').disabled = true; const r = await U.call({ action: 'staffNewPin', pw }); $('genBtn').disabled = false; if (r.ok) $('fPin').value = r.pin; }
+$('genBtn').onclick = genPin;
+$('newBtn').onclick = () => { $('form').style.display = 'flex'; $('created').innerHTML = ''; ['fName', 'fAge', 'fParent', 'fPhone', 'fPin'].forEach(i => $(i).value = ''); $('fLevel').value = ''; $('fOk').checked = false; $('ferr').textContent = ''; lvHint(); genPin(); $('fName').focus(); };
+$('cancelForm').onclick = () => { $('form').style.display = 'none'; };
+function lvHint() { const a = +$('fAge').value, l = $('fLevel').value || (a ? (a <= 7 ? 'G' : a <= 12 ? 'R' : 'M') : ''); $('lvHint').textContent = l ? 'Level: ' + LV[l] + (l === 'M' && a >= 18 ? ' (grown-up: voucher and extra lucky draw ticket instead of a cap)' : '') : ''; }
+$('fAge').addEventListener('input', lvHint); $('fLevel').addEventListener('change', lvHint);
+$('createBtn').onclick = async () => {
+  $('createBtn').disabled = true; $('ferr').textContent = '';
+  const r = await U.call({ action: 'staffCreate', pw, name: $('fName').value, age: $('fAge').value, level: $('fLevel').value, parent: $('fParent').value, phone: $('fPhone').value, pin: $('fPin').value, consent: $('fOk').checked });
+  $('createBtn').disabled = false;
+  if (!r.ok) { $('ferr').textContent = r.message; return; }
+  const p = r.player;
+  $('created').innerHTML = '<div class="done"><p><b>' + U.esc(p.name) + '</b> is ready · ' + U.esc(LV[p.level]) + ' ' + U.esc(p.version) + '</p><p class="muted">Tell the parent this PIN out loud:</p><p class="bigpin">' + U.esc(p.pin) + '</p>' +
+    '<div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn wa" href="' + waLink(p) + '" target="_blank" rel="noopener">Send link on WhatsApp</a><button id="another">+ Another player</button></div></div>';
+  $('another').onclick = () => $('newBtn').click();
+  load();
+};
+
+if (pw) login(pw);
+setInterval(() => { if (pw && $('app').style.display !== 'none') load(); }, 15000);
+}
+</script>
+</body>
+</html>
