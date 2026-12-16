@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFF8EC">
+<title>Elf Academy · KOVA</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Baloo+Bhaijaan+2:wght@400;600&display=swap">
+<style>
+/* VOICE playful but tidy; IDEA a pocket passport that fills with stamps; PICTURE the emblem and four stamp rings
+   COLOUR cream paper, pine, berry red, gold; level colour as accent; TYPE Fredoka + Baloo Bhaijaan 2; LAYOUT one column, thumb-sized */
+:root{color-scheme:light;--pine:#1F5A3D;--red:#C8372D;--gold:#E2A93B;--cream:#FFF8EC;--ink:#1E2A22;--muted:#5A5148;--line:#E6DCC8;--lv:#2E7A52}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.5 Fredoka,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+body{padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+.ar{font-family:'Baloo Bhaijaan 2',system-ui,sans-serif;direction:rtl}
+.wrap{max-width:480px;margin:0 auto;padding:18px 18px 40px}
+.screen{display:none;flex-direction:column;gap:14px}.screen.on{display:flex;animation:in .35s ease}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+h1,h2,h3,p{margin:0}
+.emb{width:150px;height:150px;border-radius:50%;object-fit:cover;align-self:center;-webkit-mask-image:radial-gradient(circle,#000 58%,transparent 72%);mask-image:radial-gradient(circle,#000 58%,transparent 72%)}
+.title{font-size:40px;line-height:1;font-weight:600;color:var(--pine);text-align:center}
+.titlear{font-size:26px;line-height:1.3;font-weight:600;color:var(--pine);text-align:center}
+.kicker{font-size:12px;font-weight:600;letter-spacing:3px;color:var(--red);text-align:center}
+.card{background:#fff;border:1.5px solid var(--line);border-radius:20px;padding:16px;box-shadow:0 6px 18px rgba(60,40,10,.06)}
+.muted{color:var(--muted);font-size:14px}
+button,.btn{font:inherit;font-size:18px;font-weight:500;min-height:54px;padding:12px 20px;border-radius:16px;border:2px solid var(--pine);background:#fff;color:var(--pine);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+.primary{background:var(--pine);color:#fff}
+.lvbtn{background:var(--lv);border-color:var(--lv);color:#fff}
+button:disabled{opacity:.5}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.pin{display:flex;gap:8px;justify-content:center}
+.pin input{width:46px;height:58px;text-align:center;font:600 26px Fredoka,sans-serif;border:2px solid var(--line);border-radius:14px;background:#fff;color:var(--ink)}
+.err{color:var(--red);font-size:15px;min-height:22px;text-align:center}
+.pill{display:inline-flex;gap:8px;align-items:center;border:1.5px solid var(--lv);color:var(--lv);border-radius:999px;padding:4px 14px;font-weight:600;font-size:15px;align-self:center}
+.stamps{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.st{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;color:var(--muted);text-align:center}
+.ring{width:58px;height:58px;border-radius:50%;border:2px dashed var(--lv);display:flex;align-items:center;justify-content:center;font-weight:600;color:var(--lv);font-size:20px;background:#fff}
+.ring.done{border-style:solid;background:var(--lv);color:#fff;transform:rotate(-8deg)}
+.mlist{display:flex;flex-direction:column;gap:10px}
+.mrow{display:flex;gap:12px;align-items:center;text-align:left;width:100%;background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:12px 14px;color:var(--ink);min-height:68px}
+.mrow .num{flex:none;width:38px;height:38px;border-radius:50%;background:var(--lv);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600}
+.mrow.done .num{background:var(--pine)}
+.mrow .tx{flex:1}.mrow .tx b{display:block;font-weight:600;font-size:16px}.mrow .tx span{font-size:13px;color:var(--muted)}
+.tag{font-size:12px;font-weight:600;border-radius:999px;padding:3px 10px;white-space:nowrap}
+.tag.next{background:#FBE3B0;color:#6B4A0E}.tag.ok{background:#E4F2E9;color:#1F5A3D}
+.place{background:var(--lv);color:#fff;border-radius:14px;padding:9px 14px;display:flex;justify-content:space-between;gap:8px;font-weight:500;font-size:15px}
+.q{font-size:19px;line-height:1.4}.qa{font-size:18px;line-height:1.5}
+.choices{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.choices button{flex-direction:column;min-height:96px;border:2px solid var(--line);color:var(--ink);font-size:15px;gap:4px}
+.choices button .n{font-size:34px;font-weight:600}
+.dot{width:38px;height:38px;border-radius:50%;box-shadow:inset -4px -6px 10px rgba(0,0,0,.18)}
+input.ans{font:500 22px Fredoka,sans-serif;min-height:58px;padding:10px 16px;border:2px solid var(--line);border-radius:14px;width:100%;text-align:center;text-transform:uppercase;color:var(--ink)}
+.fb{text-align:center;font-size:16px;font-weight:500;min-height:24px}
+.big{width:130px;height:130px;border-radius:50%;margin:6px auto;display:flex;align-items:center;justify-content:center;flex-direction:column;border:4px solid var(--lv);color:var(--lv);font-weight:600;transform:rotate(-10deg);background:#fff}
+.big.pop{animation:stamp .5s cubic-bezier(.2,1.6,.4,1)}
+@keyframes stamp{0%{transform:scale(2) rotate(-10deg);opacity:0}100%{transform:scale(1) rotate(-10deg);opacity:1}}
+.modal{position:fixed;inset:0;background:rgba(20,30,24,.55);display:none;align-items:flex-end;justify-content:center;z-index:9}
+.modal.on{display:flex}
+.sheet{background:var(--cream);width:100%;max-width:480px;border-radius:24px 24px 0 0;padding:20px 18px calc(24px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:12px}
+.keys{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.keys button{min-height:58px;font-size:24px;border-radius:14px;border-width:1.5px}
+.grad{background:var(--pine);color:#fff;border-radius:24px;padding:22px;text-align:center;display:flex;flex-direction:column;gap:8px}
+.grad .code{font-size:30px;font-weight:600;letter-spacing:4px;background:#fff;color:var(--pine);border-radius:12px;padding:6px 16px;align-self:center}
+.back{background:none;border:none;color:var(--muted);min-height:44px;font-size:15px;padding:6px 0;align-self:flex-start}
+#preview{display:none;background:#FBE3B0;color:#5A3A05;font-size:13px;text-align:center;padding:8px 12px}
+canvas#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:10}
+@media (prefers-reduced-motion:reduce){.screen.on,.big.pop{animation:none}}
+</style>
+<script src="/elf/config.js"></script>
+
+<script src="/elf/shared.js"></script>
+</head>
+<body>
+<div id="preview">Preview: try PIN codes made on the staff page. BLNK staff PIN 1111, KOVA staff PIN 2222.</div>
+<div class="wrap">
+
+<section class="screen on" id="s-join" aria-labelledby="t-join">
+<img class="emb" src="/elf/img/emblem.jpg" alt="">
+<p class="kicker">KOVA · CHRISTMAS BAZAAR</p>
+<h1 class="title" id="t-join">Elf Academy</h1>
+<h1 class="titlear">أكاديمية أقزام سانتا</h1>
+<div class="card" style="display:flex;flex-direction:column;gap:12px">
+<p style="text-align:center;font-weight:500">Enter the 6-digit PIN from the KOVA team</p>
+<p class="ar" style="text-align:center">اكتب الرقم السري اللي خدته من فريق KOVA</p>
+<div class="pin" id="pin" role="group" aria-label="PIN"></div>
+<p class="err" id="jerr" role="alert"></p>
+<button class="primary" id="joinBtn">Open my passport</button>
+</div>
+<p class="muted" style="text-align:center">Each PIN works once, on one phone. · <span class="ar">كل رقم سري بيشتغل مرة واحدة على موبايل واحد.</span></p>
+</section>
+
+<section class="screen" id="s-home" aria-labelledby="t-home">
+<div style="display:flex;align-items:center;gap:12px">
+<img src="/elf/img/emblem.jpg" alt="" style="width:64px;height:64px;border-radius:50%;object-fit:cover">
+<div style="flex:1"><p class="muted" style="font-size:13px">Elf Academy passport</p><h2 id="t-home" style="font-size:26px;line-height:1.1;color:var(--pine)"></h2></div>
+</div>
+<span class="pill" id="lvl"></span>
+<div class="card"><div class="stamps" id="stamps"></div></div>
+<div id="gradBox"></div>
+<div class="mlist" id="mlist"></div>
+<p class="muted" style="text-align:center">Missions 1 to 3 in any order. Mission 4 last, at KOVA. · <span class="ar">المهام من ١ لـ ٣ بأي ترتيب، والمهمة ٤ في الآخر عند KOVA.</span></p>
+</section>
+
+<section class="screen" id="s-mission" aria-labelledby="t-m">
+<button class="back" id="backBtn">← All missions · <span class="ar">كل المهام</span></button>
+<div class="place"><span id="mPlace"></span><span class="ar" id="mPlaceAr"></span></div>
+<div><h2 id="t-m" style="font-size:28px;line-height:1.1;color:var(--pine)"></h2><h2 class="ar" id="mTitleAr" style="font-size:24px;color:var(--pine)"></h2></div>
+<div class="card" style="display:flex;flex-direction:column;gap:8px"><p class="q" id="mQ"></p><p class="ar qa" id="mQa"></p></div>
+<div id="mBody" style="display:flex;flex-direction:column;gap:12px"></div>
+</section>
+
+</div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="t-staff">
+<div class="sheet">
+<h3 id="t-staff" style="font-size:20px;text-align:center"></h3>
+<p class="muted" style="text-align:center">For the team only · <span class="ar">للفريق فقط</span></p>
+<div class="pin" id="spin"></div>
+<p class="err" id="serr" role="alert"></p>
+<div class="keys" id="keys"></div>
+<button id="closeM">Cancel</button>
+</div>
+</div>
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<script>
+{
+const U = ELFUI, $ = id => document.getElementById(id);
+if (U.preview) $('preview').style.display = 'block';
+let device = U.load('elf_device', '');
+if (!device) { device = 'd' + Math.random().toString(36).slice(2) + Date.now().toString(36); U.save('elf_device', device); }
+let me = U.load('elf_me', null), P = null, openN = 0, staffFor = 0;
+
+function show(id) { document.querySelectorAll('.screen').forEach(s => s.classList.toggle('on', s.id === id)); window.scrollTo(0, 0); }
+function boxes(el, n, onDone) {
+  el.innerHTML = Array.from({ length: n }, (_, i) => '<input inputmode="numeric" autocomplete="one-time-code" aria-label="Digit ' + (i + 1) + '">').join('');
+  const ins = [...el.querySelectorAll('input')];
+  ins.forEach((inp, i) => {
+    inp.addEventListener('input', () => {
+      const d = inp.value.replace(/\D/g, '');
+      if (d.length > 1) { d.split('').slice(0, n - i).forEach((c, k) => ins[i + k].value = c); ins[Math.min(n - 1, i + d.length - 1)].focus(); }
+      else { inp.value = d; if (d && i < n - 1) ins[i + 1].focus(); }
+      if (ins.every(x => x.value)) onDone && onDone();
+    });
+    inp.addEventListener('keydown', e => { if (e.key === 'Backspace' && !inp.value && i > 0) ins[i - 1].focus(); });
+  });
+  return { get: () => ins.map(x => x.value).join(''), clear: () => { ins.forEach(x => x.value = ''); ins[0].focus(); } };
+}
+
+/* join */
+const pinBox = boxes($('pin'), 6, () => join());
+$('joinBtn').addEventListener('click', join);
+async function join() {
+  const pin = pinBox.get(); if (pin.length !== 6) { $('jerr').textContent = 'Type all 6 digits.'; return; }
+  $('joinBtn').disabled = true; $('jerr').textContent = '';
+  const r = await U.call({ action: 'join', pin, device });
+  $('joinBtn').disabled = false;
+  if (!r.ok) { $('jerr').textContent = r.message; pinBox.clear(); return; }
+  me = { id: r.player.id }; U.save('elf_me', me); setP(r.player); show('s-home');
+}
+
+function setP(p) {
+  P = p; document.documentElement.style.setProperty('--lv', p.color || '#2E7A52');
+  $('t-home').textContent = p.name;
+  $('lvl').innerHTML = U.esc(p.levelName) + ' <span style="font-weight:400;color:var(--ink);font-size:13px">' + U.esc(p.ages) + '</span>';
+  $('stamps').innerHTML = p.missions.map(m => '<div class="st"><div class="ring' + (m.done ? ' done' : '') + '">' + (m.done ? '✓' : m.n) + '</div>Mission ' + m.n + '</div>').join('');
+  const next = p.missions.find(m => !m.done && (m.n < 4 || p.missions.slice(0, 3).every(x => x.done)));
+  $('mlist').innerHTML = p.missions.map(m => '<button class="mrow' + (m.done ? ' done' : '') + '" data-n="' + m.n + '"><span class="num">' + (m.done ? '✓' : m.n) + '</span><span class="tx"><b>' + U.esc(m.title) + '</b><span>' + U.esc(m.place) + '</span></span>' +
+    (m.done ? '<span class="tag ok">Stamped</span>' : next && next.n === m.n ? '<span class="tag next">Next</span>' : '') + '</button>').join('');
+  $('gradBox').innerHTML = p.graduated ? '<div class="grad"><p style="font-size:14px;letter-spacing:2px">ELF ACADEMY GRADUATE</p><h2 style="font-size:28px">You did it, ' + U.esc(p.name) + '!</h2><p class="ar" style="font-size:20px">مبروك! اتخرجت من الأكاديمية</p>' +
+    (p.prize ? '<p style="font-size:18px">Prize collected ✓ · <span class="ar">استلمت الجايزة</span></p>' : '<p>Show this screen at the KOVA booth to collect your prize.</p><p class="ar">ورّي الشاشة دي في ركن KOVA واستلم جايزتك.</p>') +
+    '<span class="code">' + U.esc(p.id) + '</span></div>' : '';
+}
+$('mlist').addEventListener('click', e => { const b = e.target.closest('.mrow'); if (b) openM(+b.dataset.n); });
+$('backBtn').addEventListener('click', () => { show('s-home'); refresh(); });
+
+/* mission */
+function openM(n) {
+  openN = n; const m = P.missions[n - 1];
+  $('mPlace').textContent = m.place; $('mPlaceAr').textContent = m.placeAr; $('t-m').textContent = 'Mission ' + n + ' · ' + m.title; $('mTitleAr').textContent = m.titleAr;
+  $('mQ').textContent = m.q; $('mQa').textContent = m.qa; renderBody(m, false); show('s-mission');
+}
+function stampedHTML(m, pop) { return '<div class="big' + (pop ? ' pop' : '') + '"><span style="font-size:30px">✓</span><span>STAMPED</span><span class="ar" style="font-size:14px">اتختم</span></div><p class="muted" style="text-align:center">' + U.esc(m.at) + '</p>'; }
+function renderBody(m, pop) {
+  const b = $('mBody');
+  if (m.done) { b.innerHTML = stampedHTML(m, pop) + '<button class="lvbtn" id="toHome">Back to my missions</button>'; $('toHome').onclick = () => { show('s-home'); }; return; }
+  if (m.kind === 'staff') {
+    const early = m.n === 4 && !P.missions.slice(0, 3).every(x => x.done);
+    b.innerHTML = (m.n === 1 ? '<p class="card" style="font-size:16px">Tell your answer to the BLNK team. If it is right, they stamp your passport here.<br><span class="ar">قول إجابتك لفريق BLNK، ولو صح هيختموا الجواز هنا.</span></p>'
+      : early ? '<p class="card" style="font-size:16px">Finish missions 1, 2 and 3 first, then come back to KOVA.<br><span class="ar">خلّص المهام ١ و٢ و٣ الأول وبعدين ارجع لـ KOVA.</span></p>'
+      : '<p class="card" style="font-size:16px">Draw your dream present at the KOVA table, then the team stamps it here and you graduate.<br><span class="ar">ارسم هديتك في ترابيزة KOVA، والفريق هيختم هنا وتتخرج.</span></p>') +
+      (early ? '' : '<button class="lvbtn" id="askStaff">' + m.by + ' team: stamp here</button>');
+    if (!early) $('askStaff').onclick = () => openStaff(m.n, m.by);
+    return;
+  }
+  const tl = '<p class="muted" style="text-align:center" id="tries">' + (m.triesLeft > 0 ? m.triesLeft + ' ' + (m.triesLeft === 1 ? 'try' : 'tries') + ' left · <span class="ar">محاولات متبقية: ' + m.triesLeft + '</span>' : 'No tries left. Ask the KOVA team to unlock it. · <span class="ar">خلصت المحاولات، كلّم فريق KOVA.</span>') + '</p>';
+  if (m.kind === 'choice') {
+    b.innerHTML = '<p class="muted" style="text-align:center">Tap the right answer · <span class="ar">دوس على الإجابة الصح</span></p><div class="choices">' + m.choices.map(c =>
+      '<button data-v="' + U.esc(c.value) + '"' + (m.triesLeft ? '' : ' disabled') + '>' + (c.kind === 'num' ? '<span class="n">' + U.esc(c.label) + '</span>' : c.kind === 'dot' ? '<span class="dot" style="background:' + U.esc(c.extra) + '"></span>' + U.esc(c.label) : U.icon(c.value, 46) + U.esc(c.label)) + '</button>').join('') + '</div><p class="fb" id="fb" role="status"></p>' + tl;
+    b.querySelectorAll('.choices button').forEach(x => x.onclick = () => answer(x.dataset.v));
+  } else {
+    b.innerHTML = '<input class="ans" id="ans" autocomplete="off" autocapitalize="characters" placeholder="Your answer" aria-label="Your answer"' + (m.triesLeft ? '' : ' disabled') + '><button class="lvbtn" id="chk"' + (m.triesLeft ? '' : ' disabled') + '>Check my answer</button><p class="fb" id="fb" role="status"></p>' + tl;
+    $('chk').onclick = () => answer($('ans').value); $('ans').addEventListener('keydown', e => { if (e.key === 'Enter') answer($('ans').value); });
+  }
+}
+async function answer(v) {
+  if (!String(v).trim()) { $('fb').textContent = 'Write an answer first.'; return; }
+  document.querySelectorAll('#mBody button,#mBody input').forEach(x => x.disabled = true);
+  const r = await U.call({ action: 'answer', id: me.id, device, mission: openN, answer: v });
+  if (r.player) setP(r.player);
+  const m = P.missions[openN - 1];
+  if (!r.ok && !r.player) { renderBody(m); $('fb').textContent = r.message; return; }
+  if (r.correct) { renderBody(m, true); burst(); return; }
+  renderBody(m); $('fb').textContent = r.ok ? 'Not quite. Look again at the poster! · مش كده، بص تاني على البوستر!' : r.message; $('fb').style.color = '#C8372D';
+}
+
+/* staff stamp */
+let sBox = null;
+function openStaff(n, by) {
+  staffFor = n; $('t-staff').textContent = by + ' team PIN'; $('serr').textContent = '';
+  sBox = boxes($('spin'), 4, () => stamp());
+  $('keys').innerHTML = ['1','2','3','4','5','6','7','8','9','⌫','0','OK'].map(k => '<button data-k="' + k + '">' + k + '</button>').join('');
+  $('modal').classList.add('on');
+}
+$('keys').addEventListener('click', e => {
+  const k = e.target.closest('button'); if (!k) return; const ins = [...$('spin').querySelectorAll('input')];
+  if (k.dataset.k === 'OK') return stamp();
+  if (k.dataset.k === '⌫') { const f = ins.filter(x => x.value).pop(); if (f) f.value = ''; return; }
+  const empty = ins.find(x => !x.value); if (empty) { empty.value = k.dataset.k; if (ins.every(x => x.value)) stamp(); }
+});
+$('closeM').onclick = () => $('modal').classList.remove('on');
+async function stamp() {
+  const pin = sBox.get(); if (pin.length !== 4) return;
+  const r = await U.call({ action: 'stamp', id: me.id, device, mission: staffFor, pin });
+  if (!r.ok) { $('serr').textContent = r.message; sBox.clear(); return; }
+  $('modal').classList.remove('on'); setP(r.player); renderBody(P.missions[staffFor - 1], true); burst(staffFor === 4);
+  if (staffFor === 4) setTimeout(() => show('s-home'), 1600);
+}
+
+/* refresh */
+async function refresh() {
+  if (!me) return;
+  const r = await U.call({ action: 'state', id: me.id, device });
+  if (r.ok) { setP(r.player); if ($('s-join').classList.contains('on')) show('s-home'); }
+  else if (r.error === 'notyours' || r.error === 'cancelled') { U.save('elf_me', null); me = null; show('s-join'); $('jerr').textContent = r.message; }
+}
+document.addEventListener('visibilitychange', () => { if (!document.hidden && $('s-home').classList.contains('on')) refresh(); });
+
+/* confetti */
+function burst(big) {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const c = $('fx'), x = c.getContext('2d'), d = Math.min(devicePixelRatio || 1, 2), W = innerWidth, H = innerHeight;
+  c.width = W * d; c.height = H * d; x.setTransform(d, 0, 0, d, 0, 0);
+  const cols = ['#E2A93B', '#C8372D', '#2E7A52', '#FFFFFF', '#F7D774'], ps = [];
+  for (let i = 0; i < (big ? 220 : 110); i++) { const a = Math.random() * 6.28, s = 3 + Math.random() * (big ? 10 : 7); ps.push({ x: W / 2, y: H * .4, vx: Math.cos(a) * s, vy: Math.sin(a) * s - 4, r: Math.random() * 6, w: 5 + Math.random() * 6, c: cols[i % 5] }); }
+  const t0 = performance.now(), dur = big ? 2800 : 1800;
+  (function f(t) { const k = (t - t0) / dur; x.clearRect(0, 0, W, H);
+    ps.forEach(p => { p.vy += .2; p.x += p.vx; p.y += p.vy; p.r += .1; x.save(); x.globalAlpha = Math.max(0, 1 - k); x.translate(p.x, p.y); x.rotate(p.r); x.fillStyle = p.c; x.fillRect(-p.w / 2, -2, p.w, 4); x.restore(); });
+    if (k < 1) requestAnimationFrame(f); else x.clearRect(0, 0, W, H); })(t0);
+}
+
+if (me) { show('s-home'); $('t-home').textContent = '…'; refresh(); } else { setTimeout(() => $('pin').querySelector('input').focus(), 300); }
+}
+</script>
+</body>
+</html>
